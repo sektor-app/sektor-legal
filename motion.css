@@ -318,3 +318,11 @@
 @media (prefers-color-scheme: dark) {
   .credit { box-shadow: 0 0 0 1px var(--line), 0 34px 60px -28px rgba(0, 0, 0, .8); }
 }
+
+/* Dois telemóveis lado a lado (análise da corrida e comparar voltas) */
+.duo { display: flex; justify-content: center; gap: 1.1rem; width: 100%; }
+.duo .phone { width: min(14rem, 44%); flex: none; }
+.duo .phone:nth-child(2) { margin-top: 2.5rem; }
+@media (max-width: 560px) { .duo .phone { width: 46%; } }
+
+@media (prefers-color-scheme: dark) { .credit-prices thead th { color: var(--ink-soft); } }

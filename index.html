@@ -103,7 +103,7 @@
   </div>
 </section>
 
-<section class="analysis">
+<section class="analysis ready">
   <div class="container">
     <div class="copy">
       <p class="kicker">Race analysis</p>
@@ -112,11 +112,9 @@
       <p>Got GPS data? Unlock your session, add it to the race, and compare racing lines, corner by corner, with the drivers who did the same.</p>
       <p class="try">Try it now: a sample race comes with the app.</p>
     </div>
-    <div class="board" aria-hidden="true">
-      <div class="b-card b-heat"><h3>Lap-by-lap times</h3><div class="heat"></div>
-        <div class="heat-legend"><span><i class="ramp"></i>from best lap to +6%</span><span><i class="anom"></i>anomalous</span><span><i class="fastest"></i>fastest of the race</span></div></div>
-      <div class="b-card b-lines"><h3>Lap times over the race</h3><svg viewBox="0 0 320 120" class="lines" preserveAspectRatio="none"></svg></div>
-      <div class="b-card b-box"><h3>Lap time distribution</h3><div class="boxes"></div></div>
+    <div class="duo" aria-hidden="true">
+      <div class="phone ios solo"><div class="screen"><img src="screenshots/analysis-gap.webp" alt="" loading="lazy" width="600" height="1299"></div></div>
+      <div class="phone ios solo"><div class="screen"><img src="screenshots/analysis-heat.webp" alt="" loading="lazy" width="600" height="1299"></div></div>
     </div>
   </div>
 </section>
@@ -172,28 +170,9 @@
       <p>Lay two laps over each other and Sektor shows you, corner by corner, where you braked too early, carried less speed or took a tighter line. The lap table marks your fastest lap in purple and your best and worst sectors in green and yellow, and the coach turns it all into up to three things to try next session.</p>
     </div>
     <div class="visual" aria-hidden="true">
-      <div class="lap-board">
-        <div class="b-card b-compare">
-          <h3>Compare laps</h3>
-          <div class="lap-row"><i class="dot" style="background:#0a84ff"></i><span>Lap 5</span><span>1:26.301</span><span>+0.773</span></div>
-          <div class="lap-row fastest"><i class="dot" style="background:var(--purple)"></i><span>Lap 8 <em class="tag">Fast</em></span><span>1:25.528</span><span>—</span></div>
-        </div>
-        <div class="b-card b-delta">
-          <h3>Delta time around the lap</h3>
-          <svg class="delta" viewBox="0 0 480 150">
-            <clipPath id="delta-behind"><rect width="480" height="108.7"/></clipPath>
-            <clipPath id="delta-ahead"><rect y="108.7" width="480" height="41.3"/></clipPath>
-            <path class="delta-fill" clip-path="url(#delta-behind)" fill="#e60514" d="M0.0 108.7C4.8 108.3 20.0 106.3 28.8 106.3C37.6 106.3 45.6 107.3 52.8 108.7C60.0 110.0 66.4 110.6 72.0 114.5C77.6 118.3 81.6 127.6 86.4 131.9C91.2 136.1 96.0 141.9 100.8 140.0C105.6 138.1 110.4 127.8 115.2 120.3C120.0 112.7 124.0 102.5 129.6 94.7C135.2 87.0 140.0 79.6 148.8 73.8C157.6 68.0 170.4 62.8 182.4 59.9C194.4 57.0 212.0 54.1 220.8 56.4C229.6 58.7 231.2 69.0 235.2 73.8C239.2 78.7 240.8 87.0 244.8 85.4C248.8 83.9 252.0 69.8 259.2 64.6C266.4 59.3 277.6 56.4 288.0 54.1C298.4 51.8 313.6 53.5 321.6 50.6C329.6 47.7 332.0 37.9 336.0 36.7C340.0 35.5 341.6 45.6 345.6 43.7C349.6 41.7 352.0 29.0 360.0 25.1C368.0 21.2 383.2 23.0 393.6 20.4C404.0 17.9 414.4 11.4 422.4 10.0C430.4 8.6 435.2 11.0 441.6 12.3C448.0 13.7 454.4 17.0 460.8 18.1C467.2 19.2 476.8 18.8 480.0 18.9L480 108.7L0 108.7Z"/>
-            <path class="delta-fill" clip-path="url(#delta-ahead)" fill="#1fb85a" d="M0.0 108.7C4.8 108.3 20.0 106.3 28.8 106.3C37.6 106.3 45.6 107.3 52.8 108.7C60.0 110.0 66.4 110.6 72.0 114.5C77.6 118.3 81.6 127.6 86.4 131.9C91.2 136.1 96.0 141.9 100.8 140.0C105.6 138.1 110.4 127.8 115.2 120.3C120.0 112.7 124.0 102.5 129.6 94.7C135.2 87.0 140.0 79.6 148.8 73.8C157.6 68.0 170.4 62.8 182.4 59.9C194.4 57.0 212.0 54.1 220.8 56.4C229.6 58.7 231.2 69.0 235.2 73.8C239.2 78.7 240.8 87.0 244.8 85.4C248.8 83.9 252.0 69.8 259.2 64.6C266.4 59.3 277.6 56.4 288.0 54.1C298.4 51.8 313.6 53.5 321.6 50.6C329.6 47.7 332.0 37.9 336.0 36.7C340.0 35.5 341.6 45.6 345.6 43.7C349.6 41.7 352.0 29.0 360.0 25.1C368.0 21.2 383.2 23.0 393.6 20.4C404.0 17.9 414.4 11.4 422.4 10.0C430.4 8.6 435.2 11.0 441.6 12.3C448.0 13.7 454.4 17.0 460.8 18.1C467.2 19.2 476.8 18.8 480.0 18.9L480 108.7L0 108.7Z"/>
-            <path class="delta-zero" d="M0 108.7H480"/>
-            <path class="delta-line" pathLength="1" d="M0.0 108.7C4.8 108.3 20.0 106.3 28.8 106.3C37.6 106.3 45.6 107.3 52.8 108.7C60.0 110.0 66.4 110.6 72.0 114.5C77.6 118.3 81.6 127.6 86.4 131.9C91.2 136.1 96.0 141.9 100.8 140.0C105.6 138.1 110.4 127.8 115.2 120.3C120.0 112.7 124.0 102.5 129.6 94.7C135.2 87.0 140.0 79.6 148.8 73.8C157.6 68.0 170.4 62.8 182.4 59.9C194.4 57.0 212.0 54.1 220.8 56.4C229.6 58.7 231.2 69.0 235.2 73.8C239.2 78.7 240.8 87.0 244.8 85.4C248.8 83.9 252.0 69.8 259.2 64.6C266.4 59.3 277.6 56.4 288.0 54.1C298.4 51.8 313.6 53.5 321.6 50.6C329.6 47.7 332.0 37.9 336.0 36.7C340.0 35.5 341.6 45.6 345.6 43.7C349.6 41.7 352.0 29.0 360.0 25.1C368.0 21.2 383.2 23.0 393.6 20.4C404.0 17.9 414.4 11.4 422.4 10.0C430.4 8.6 435.2 11.0 441.6 12.3C448.0 13.7 454.4 17.0 460.8 18.1C467.2 19.2 476.8 18.8 480.0 18.9"/>
-          </svg>
-          <div class="heat-legend"><span><i style="background:#1fb85a"></i>Ahead</span><span><i style="background:#e60514"></i>Behind</span></div>
-        </div>
-        <div class="b-card b-ms">
-          <h3>Time per mini-sector · Lap 8</h3>
-          <div class="ms-grid"><div class="ms best" style="--n:0"><small>MS1</small><b>13.0</b></div><div class="ms" style="--n:1"><small>MS2</small><b>14.0</b></div><div class="ms" style="--n:2"><small>MS3</small><b>17.0</b></div><div class="ms" style="--n:3"><small>MS4</small><b>14.7</b></div><div class="ms" style="--n:4"><small>MS5</small><b>13.1</b></div><div class="ms" style="--n:5"><small>MS6</small><b>13.3</b></div></div>
-        </div>
+      <div class="duo">
+        <div class="phone ios solo"><div class="screen"><img src="screenshots/compare-delta.webp" alt="" loading="lazy" width="600" height="1299"></div></div>
+        <div class="phone ios solo"><div class="screen"><img src="screenshots/compare-radar.webp" alt="" loading="lazy" width="600" height="1299"></div></div>
       </div>
     </div>
   </div>
@@ -224,20 +203,7 @@
       <p>Every official layout has a leaderboard of best laps, split by kart class, open to everyone with a Sektor account. You're only on it if you turn on <strong>Appear on the leaderboards</strong>, in your account: then your best lap in each class joins it, with your name and its date. Turn it off and your times are removed. Your telemetry is never published. Leaderboards are free, for everyone.</p>
     </div>
     <div class="visual" aria-hidden="true">
-      <div class="b-card b-leader">
-        <h3>Lonato</h3>
-        <div class="sub">Leaderboard · 390cc</div>
-        <ul class="rows">
-                <li style="border-top:0"><span class="pos p1">1</span><span class="who">L. Moretti</span><span class="best">54.302</span></li>
-                <li><span class="pos p2">2</span><span class="who">Sophie M.</span><span>54.877</span></li>
-                <li><span class="pos p3">3</span><span class="who">Jonas</span><span>55.041</span></li>
-                <li class="me"><span class="pos">4</span><span class="who">You</span><span>55.116</span></li>
-                <li><span class="pos">5</span><span class="who">Lucía G.</span><span>55.398</span></li>
-                <li><span class="pos">6</span><span class="who">Tom</span><span>55.720</span></li>
-                <li><span class="pos">7</span><span class="who">Anke V.</span><span>56.249</span></li>
-              </ul>
-        <div class="sub leader-note">Your name and your best lap's details are public. Your telemetry stays yours.</div>
-      </div>
+      <div class="phone ios solo"><div class="screen"><img src="screenshots/leaderboard.webp" alt="" loading="lazy" width="600" height="1299"></div></div>
     </div>
   </div>
 </section>
