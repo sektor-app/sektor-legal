@@ -1,7 +1,7 @@
 /* Depth and movement for the landing page. Everything sits under .home, and the page reads the same without it. */
 .home {
-  --gold-glow: color-mix(in srgb, var(--accent-line) 20%, transparent);
-  --gold-soft: color-mix(in srgb, var(--accent-line) 9%, transparent);
+  --gold-glow: color-mix(in srgb, var(--ink) 9%, transparent);
+  --gold-soft: color-mix(in srgb, var(--ink) 4%, transparent);
   --ease-out: cubic-bezier(.16, 1, .3, 1);
 }
 .home .eyebrow, .home .kicker { color: var(--accent); }
@@ -297,4 +297,24 @@
   .gear-track span:nth-child(n + 8) { display: none; }
   .phones .phone, .chip, .hero-line { translate: none; }
   .hero-line { translate: -50% -50%; }
+}
+
+/* Modo escuro: os fundos que estavam fixos em branco passam a seguir a superfície. */
+@media (prefers-color-scheme: dark) {
+  .home { --gold-glow: color-mix(in srgb, #fff 8%, transparent); --gold-soft: color-mix(in srgb, #fff 4%, transparent); }
+  .hero-line .shoulder { stroke: rgba(255, 255, 255, .08); }
+  .hero-line .asphalt { stroke: var(--surface); }
+  .hero-line .kart { stroke: var(--surface); }
+  .chip { background: color-mix(in srgb, var(--surface) 86%, transparent); box-shadow: 0 18px 40px -14px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .06); }
+  .chip-delta b { color: #ff6b76; }
+  .gear-band, .l-card, .b-card, .grid > div, .credit-prices { background: var(--surface); }
+  .league { background: linear-gradient(180deg, var(--gold-soft), var(--ground) 62%); }
+  .credit-card, .credit { background: linear-gradient(180deg, var(--gold-soft), var(--surface) 70%); }
+  .credit-prices thead th { background: var(--tile); }
+  .heat .c.fast { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--purple); }
+  .heat-legend .fastest { background: var(--surface); }
+  .b-card { box-shadow: 0 34px 60px -34px rgba(0, 0, 0, .8); }
+}
+@media (prefers-color-scheme: dark) {
+  .credit { box-shadow: 0 0 0 1px var(--line), 0 34px 60px -28px rgba(0, 0, 0, .8); }
 }

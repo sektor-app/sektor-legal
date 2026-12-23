@@ -1,13 +1,15 @@
 :root {
-  --ground: #ffffff;
+  /* Os tokens da app (AuthStyle.swift): fundo cinzento suave, cartões brancos, acento preto. */
+  --ground: #eceef1;
   --surface: #ffffff;
-  --ink: #16181c;
-  --ink-soft: #525963;
-  --ink-faint: #7d8593;
-  --line: #e2e5ea;
-  --accent: #8c6e14;
-  --accent-line: #d6a21e;
-  --code-bg: #f0f2f5;
+  --ink: #0b0b0c;
+  --ink-soft: #4a5059;
+  --ink-faint: #656c78;
+  --line: #e3e5e8;
+  --accent: #0b0b0c;
+  --accent-line: #0b0b0c;
+  --code-bg: #f1f2f4;
+  --tile: #f1f2f4;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -18,7 +20,9 @@ body {
   font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-.wrap { max-width: 44rem; margin: 0 auto; padding: 3rem 1.25rem 5rem; }
+body:not(.home) { padding: .75rem; }
+.wrap { max-width: 46rem; margin: 1rem auto; padding: 2.5rem 1.5rem 3rem; background: var(--surface);
+  border-radius: 24px; box-shadow: 0 6px 14px rgba(0, 0, 0, .07); }
 header.site { border-bottom: 1px solid var(--line); padding-bottom: 1.5rem; margin-bottom: 2.5rem; }
 .brand {
   font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
@@ -37,8 +41,8 @@ p { margin: 0 0 1rem; }
 strong { color: var(--ink); font-weight: 600; }
 ul, ol { padding-left: 1.3rem; margin: 0 0 1rem; }
 li { margin-bottom: .5rem; }
-a { color: var(--accent); }
-a:hover { text-decoration: none; }
+a { color: var(--ink); text-decoration: underline; text-decoration-color: #a3a8b0; text-underline-offset: .2em; }
+a:hover { text-decoration-color: var(--ink); }
 code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: .88em; background: var(--code-bg); padding: .12em .4em; border-radius: 4px;
@@ -50,8 +54,7 @@ td { color: var(--ink-soft); }
 .wide { overflow-x: auto; }
 .lead { font-size: 1.05rem; color: var(--ink-soft); }
 .box {
-  background: var(--surface); border: 1px solid var(--line);
-  border-radius: 8px; padding: 1rem 1.15rem; margin: 0 0 1.25rem;
+  background: var(--tile); border-radius: 16px; padding: 1rem 1.15rem; margin: 0 0 1.25rem;
 }
 .box p:last-child { margin-bottom: 0; }
 footer.site {
@@ -257,3 +260,30 @@ footer.site a { margin-right: 1.1rem; }
   .phone .screen { font-size: 9.5px; }
 }
 .home section[id] { scroll-margin-top: 4rem; }
+
+/* Modo escuro: segue o do sistema, com os valores escuros da app (AuthStyle.swift). */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #08080a;
+    --surface: #1d1e22;
+    --ink: #f4f5f7;
+    --ink-soft: #b4b9c2;
+    --ink-faint: #8d939d;
+    --line: #34353b;
+    --accent: #ffffff;
+    --accent-line: #ffffff;
+    --code-bg: #2e2f35;
+    --tile: #2e2f35;
+  }
+  .wrap { box-shadow: none; }
+  a { text-decoration-color: #6b717b; }
+  .home { --tint: #2e2f35; --screen: #08080a; --bezel: #2a2b30; --green: #4cc97a; --purple: #b57aff; }
+  .store { background: #fff; color: #0b0b0c; border-color: #fff; }
+  .phone { box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255,255,255,.08) inset; }
+  .phone.ios .screen::before, .phone.android .screen::before { background: #000; }
+  .map { background: #1c2a1c; }
+  .sheet { box-shadow: 0 -6px 20px rgba(0,0,0,.5); }
+  .delta-bad { color: #ff6b76; }
+  .p1, .p2, .p3 { color: #1a1a1a !important; }
+  .topbar.scrolled { box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .8); }
+}
