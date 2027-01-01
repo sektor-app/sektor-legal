@@ -224,6 +224,18 @@
   </div>
 </section>
 
+<section class="clips">
+  <div class="container">
+    <h2 class="section-title">See a session in motion.</h2>
+    <div class="trio">
+      <figure><div class="phone ios solo"><div class="screen"><video src="clips/duas-voltas.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Two laps compared on the map and the time gap" width="540" height="1168"></video></div></div><figcaption>Two laps, side by side</figcaption></figure>
+      <figure><div class="phone ios solo"><div class="screen"><video src="clips/replay-3d.mp4" muted loop playsinline autoplay preload="metadata" aria-label="3D replay of a lap" width="540" height="1168"></video></div></div><figcaption>Your lap, replayed in 3D</figcaption></figure>
+      <figure><div class="phone ios solo"><div class="screen"><video src="clips/telemetria.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Speed, gap and line telemetry of a lap" width="540" height="1168"></video></div></div><figcaption>Telemetry, lap by lap</figcaption></figure>
+    </div>
+  </div>
+</section>
+<script>if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll(".clips video").forEach(function(v){v.removeAttribute("autoplay");v.pause()})</script>
+
 <section class="more">
   <div class="container">
     <h2 class="section-title">And a whole lot more…</h2>
