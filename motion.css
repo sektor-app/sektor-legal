@@ -320,7 +320,7 @@
 }
 
 /* Dois telemóveis lado a lado (análise da corrida e comparar voltas) */
-.duo { display: flex; justify-content: center; gap: 1.1rem; width: 100%; }
+.duo { display: flex; align-items: flex-start; justify-content: center; gap: 1.1rem; width: 100%; }
 .duo .phone { width: min(14rem, 44%); flex: none; }
 .duo .phone:nth-child(2) { margin-top: 2.5rem; }
 @media (max-width: 560px) { .duo .phone { width: 46%; } }
@@ -335,4 +335,4 @@
 .trio figure { margin: 0; text-align: center; }
 .trio .phone { width: 13rem; }
 .trio figcaption { margin-top: 1rem; font-weight: 600; color: var(--ink-soft); }
-@media (max-width: 560px) { .trio .phone { width: 11rem; } }
+@media (max-width: 560px) { .trio { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 1.25rem 1rem; } .trio figure { flex: none; scroll-snap-align: center; } .trio .phone { width: 10.5rem; } }
